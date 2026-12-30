@@ -169,7 +169,7 @@ typedef enum { HitNone, HitSubmit, HitSleep, HitRestart, HitShutDown, HitPrev, H
 - (void)loadLook
 {
     Person *p = [self person];
-    NSString *name = personPref(p, @"org.puredarwin.Dock", @"DesktopPicture") ?: @"Sunset";
+    NSString *name = personPref(p, @"org.puredarwin.Dock", @"DesktopPicture") ?: @"Xarwin";
     NSString *path = [name isAbsolutePath] ? name :
                      [[@"/System/Library/Desktop Pictures" stringByAppendingPathComponent:name] stringByAppendingPathExtension:@"jpg"];
     NSImage *picture = [[[NSImage alloc] initWithContentsOfFile:path] autorelease];

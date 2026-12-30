@@ -1339,6 +1339,11 @@ let
         imageFileName = "puredarwin-wayland.img";
         bootArgs = "-v debug=0x218 -nogzalloc_mode keepsyms=1 serial=3 gopconsole=1 gen9_debug=1 ahci_debug=1 csr-active-config=0x23 dtrace_kernel_symbol_mode=1 pdnouveau=1";
       };
+      # Xarwin: the Argon Wayland desktop with Xarwin branding (product name, Xarwin desktop picture, xarwin-about)
+      imageXarwinBuild = imageWaylandBuild.override (old: {
+        extraPackages = old.extraPackages ++ [ pd.xarwin-branding ];
+        imageFileName = "xarwin-wayland.img";
+      });
       # the system tree without kernel, kexts, kernel collections, firmware and boot files, for pdlinux
       # Mesa and the Vulkan loader are the ones with the X11 window system platforms next to Wayland, and the X client
       # libraries they link, for the windows of a WindowServer that runs on a host X display
@@ -2743,6 +2748,8 @@ EOF
       image-wayland = imageWaylandBuild;
       # the same image under the desktop's name
       image-argon = imageWaylandBuild;
+      # Xarwin 1.0: PureDarwin's Argon desktop with Xarwin branding
+      image-xarwin = imageXarwinBuild;
       # the Argon image with one local account, so it boots to the login screen
       image-login-test = imageWaylandBuild.override {
         defaultUser = { name = "tester"; realName = "Test Person"; password = "argon"; };

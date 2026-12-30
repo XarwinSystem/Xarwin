@@ -4,10 +4,13 @@
 
 let
   dir = ../../../src/Userspace/Dock/DesktopPictures;
+  # Xarwin's own desktop picture, the default on Xarwin images
+  xarwinWallpaper = ../../../branding/wallpaper-xarwin.jpg;
 in
 runCommand "puredarwin-desktop-pictures" {
   nativeBuildInputs = [ (python3.withPackages (p: [ p.pillow p.numpy ])) ];
   meta.license = with lib.licenses; [ mpl20 bsd2 ];
 } ''
   python3 ${dir}/render.py ${dir}/gradients.js $out ${toString width} ${toString height}
+  install -m444 ${xarwinWallpaper} $out/Xarwin.jpg
 ''

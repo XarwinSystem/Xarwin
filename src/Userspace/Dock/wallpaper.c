@@ -99,9 +99,9 @@ int main(int argc, char **argv)
     struct stat st;
 
     if (strcmp(cmd, "show") == 0 || strcmp(cmd, "get") == 0) {
-        show(CFSTR("DesktopPicture"), "picture", "Sunset");
+        show(CFSTR("DesktopPicture"), "picture", "Xarwin");
         show(CFSTR("DesktopPictureMode"), "mode", "fill");
-        show(CFSTR("DesktopColor"), "color", "#D97859");
+        show(CFSTR("DesktopColor"), "color", "#070A14");
         return 0;
     }
     if (strcmp(cmd, "list") == 0)

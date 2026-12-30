@@ -19,8 +19,8 @@
 #import <AppKit/AppKit.h>
 
 #define PDDesktopPicturesDir @"/System/Library/Desktop Pictures"
-#define PDDesktopDefaultPicture @"Sunset"
-#define PDDesktopDefaultColor @"#D97859"
+#define PDDesktopDefaultPicture @"Xarwin"
+#define PDDesktopDefaultColor @"#070A14"
 
 typedef enum { PDDesktopFill = 0, PDDesktopFit, PDDesktopStretch, PDDesktopCenter, PDDesktopTile } PDDesktopMode;
 
@@ -57,7 +57,7 @@ static inline NSString *PDDesktopPicturePath(NSString *name)
 // #RRGGBB or RRGGBB, the default orange for anything else
 static inline NSColor *PDDesktopColorNamed(id value)
 {
-    unsigned rgb = 0xD97859;
+    unsigned rgb = 0x070A14;
     NSString *s = [value isKindOfClass:[NSString class]] ? value : nil;
 
     if ([s hasPrefix:@"#"])

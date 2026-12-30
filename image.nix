@@ -776,11 +776,11 @@ EOF
 	<key>ProductBuildVersion</key>
 	<string>${pdRelease.build}</string>
 	<key>ProductCopyright</key>
-	<string>1983-2026 PureDarwin. All rights reserved.</string>
+	<string>${pdRelease.productCopyright or "1983-2026 PureDarwin. All rights reserved."}</string>
 	<key>ProductName</key>
-	<string>PureDarwin</string>
+	<string>${pdRelease.productName or "PureDarwin"}</string>
 	<key>ProductUserVisibleVersion</key>
-	<string>${pdRelease.release}</string>
+	<string>${pdRelease.productRelease or pdRelease.release}</string>
 	<key>ProductVersion</key>
 	<string>${pdRelease.version}</string>
 </dict>

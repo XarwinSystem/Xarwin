@@ -188,12 +188,12 @@ static BOOL utf8Fits(NSString *s, NSUInteger max)
 
 - (void)loadPicture:(NSString *)name
 {
-    NSString *path = [[@"/System/Library/Desktop Pictures" stringByAppendingPathComponent:name ?: @"Sunset"]
+    NSString *path = [[@"/System/Library/Desktop Pictures" stringByAppendingPathComponent:name ?: @"Xarwin"]
                       stringByAppendingPathExtension:@"jpg"];
     NSImage *picture = [[[NSImage alloc] initWithContentsOfFile:path] autorelease];
 
     if (picture == nil && name != nil)
-        picture = [[[NSImage alloc] initWithContentsOfFile:@"/System/Library/Desktop Pictures/Sunset.jpg"] autorelease];
+        picture = [[[NSImage alloc] initWithContentsOfFile:@"/System/Library/Desktop Pictures/Xarwin.jpg"] autorelease];
     NSImage *frosted = LWFrosted(picture, (int)NSWidth(_panel) / 2, (int)NSHeight(_panel) / 2);
     NSBezierPath *shape = [NSBezierPath bezierPathWithRoundedRect:NSInsetRect(_panel, .5, .5) xRadius:18 yRadius:18];
 

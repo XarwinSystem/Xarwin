@@ -3194,6 +3194,10 @@ in
                 fi
               '';
   # libX11's locale data, under libX11's own licence
+  # Xarwin's own branding package (desktop pictures, /etc/xarwin-release, xarwin-about)
+  xarwin-branding = callPackage ../pkgs/apps/xarwin-branding.nix {
+    logo = ../../branding/xarwin-logo-icon.png;
+  };
   xlibLocale = pkgs.runCommand "puredarwin-libx11-locale" { meta.license = pkgs.libX11.meta.license; } ''
                 mkdir -p "$out/usr/share/X11"
                 cp -a ${pkgs.libX11}/share/X11/locale "$out/usr/share/X11/locale"
