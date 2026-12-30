@@ -1,46 +1,116 @@
-> **Xarwin** — this repository is a fork of PureDarwin 2026.12.1 for the **Xarwin** operating system
-> (Darwin/XNU kernel + Argon Wayland desktop, own branding, package and `image-xarwin` flavour).
-> See [XARWIN.md](XARWIN.md) for what Xarwin changes. PureDarwin is by the PureDarwin/PD-Devs
-> community; Xarwin is independent and not affiliated with Apple Inc.
+<p align="center">
+  <img src="branding/xarwin-logo-transparent.png" alt="Xarwin logo" width="220">
+</p>
 
-# PureDarwin   [![PureDarwin Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/9kz8XXRRcT?style=flat)](https://discord.gg/9kz8XXRRcT)
+<h1 align="center">Xarwin</h1>
 
-![logo-sm](https://github.com/user-attachments/assets/ea4bd560-3738-4486-80ab-2f313e4a33a1)
+<p align="center">
+  <b>An operating system on the Darwin / XNU kernel</b><br>
+  Darwin 25.5 · Argon Wayland desktop · own branding, packages and image flavour
+</p>
 
-Darwin is the Open Source operating system from Apple that forms the basis for Mac OS X and PureDarwin. PureDarwin is a community project that aims to make Darwin more usable (some people think of it as the informal successor to OpenDarwin).
+<p align="center">
+  <a href="https://github.com/XarwinSystem/Xarwin">GitHub</a> ·
+  <a href="XARWIN.md">What Xarwin changes</a> ·
+  <a href="PUREDARWIN-README.md">Upstream PureDarwin README</a>
+</p>
 
-PureDarwin builds Darwin from Apple's open source releases and fills the gaps with its own code: drivers, frameworks, a desktop and a Nix build that produces bootable images.
+---
 
-## What PureDarwin does today
+**Xarwin** is a free operating system built on the open-source Darwin core: the **XNU kernel**
+(Darwin 25.5, the kernel behind macOS 26.5) with the **Argon** desktop on Wayland. It is a fork of
+[PureDarwin](https://github.com/PureDarwin/PureDarwin) release 2026.12.1 with its own name, logo,
+desktop picture, branding package and image flavour.
 
-- **Targets.** x86_64 PCs and laptops, and arm64 under QEMU. On arm64 hardware: the NVIDIA Jetson TX1, the Lenovo ThinkPad X13s, the Orange Pi Zero 3 (no Wi-Fi or GPU, its Mali driver is GPL) and the Orange Pi Zero 4 (no Wi-Fi). Apple A-series devices: the iPhone 6s (A9) under the Inferno emulator, with iPad 6 (A10) support being brought over. Apple M1 (t8103) bring-up is in progress.
-- **Desktop.** A Wayland desktop (Argon, on our neuswc and neuwld compositor work) with its own applications, and X11.
-- **Cocoa frameworks.** PureDarwin's own AppKit, Foundation, CoreFoundation, CoreGraphics, CoreText, QuartzCore and OpenGL, enough to run unmodified macOS applications. The stock macOS build of Firefox has run unmodified since October 2026.
-- **Graphics.** AMD, Intel and nouveau GPUs through our in-kernel FreeBSD/Linux compatibility layer (fbsdkpi), Vulkan through Mesa, and NVIDIA Maxwell, Pascal and Volta cards on NVIDIA's own 580 driver through PDNVLoader.
-- **Linux binaries.** elftrans runs unmodified Linux programs on XNU, including NVIDIA's userland (nvidia-smi, Vulkan).
-- **Drivers and filesystems.** xHCI USB 3 and AHCI storage, HD Audio, Wi-Fi, and a read/write ext4 driver alongside HFS+ and APFS.
+> Xarwin is an independent community project. It is **not** affiliated with, endorsed by or
+> sponsored by Apple Inc. Darwin is licensed under the Apple Public Source License (APSL).
+> PureDarwin is a separate project by the PureDarwin/PD-Devs community.
 
-## Credit and forks
+![Xarwin wallpaper](branding/wallpaper-xarwin-1280.jpg)
 
-PureDarwin's own work, the projects it builds on, and how forks should credit it are listed in [NOTICE](NOTICE). Forks are welcome. If you publish one, please say plainly what comes from PureDarwin and what is new in yours, in the places people actually read: READMEs, release notes and announcements.
+## What is in Xarwin 1.0
 
-See the [Website](https://www.puredarwin.org) for more information, and the [Handbook](https://www.puredarwin.org/handbook/_Handbook.html) for developer documentation.
+| | |
+| --- | --- |
+| **Kernel** | XNU / Darwin 25.5 (`uname -r` → `25.5.0`), with PureDarwin's drivers and kernel collections |
+| **Desktop** | Argon on Wayland (neuswc compositor, wlroots), Finder, Dock, Menu Bar, Terminal, Settings, Ladybird browser, Wine |
+| **Package manager** | Nix — the system lives in `/nix/store`, updates with `pd-update` |
+| **Architecture** | x86_64 (UEFI), runs on real PCs and in QEMU |
+| **Branding** | Xarwin mascot logo, Xarwin desktop picture, dark `#070A14` desktop colour |
+| **Own package** | `xarwin-branding` — wallpapers, logo, `/etc/xarwin-release`, `xarwin-about` command |
+| **Own image** | `nix build .#image-xarwin` → `xarwin-wayland.img` |
 
-## Building PureDarwin
+### What Xarwin changes on top of PureDarwin 2026.12.1
 
-Nix is the build system. On a Linux host with flakes enabled:
+- **Product identity** — `SystemVersion.plist` reports **Xarwin 1.0** (`ProductName`,
+  `ProductUserVisibleVersion`); `ProductVersion` stays `26.5` (build `25F74`) so applications
+  built for macOS 26.5 keep working.
+- **Desktop picture** — `branding/wallpaper-xarwin.jpg` is the default picture `Xarwin.jpg`; the
+  Dock and the login window fall back to it, with Xarwin's dark colour `#070A14`.
+- **Logo** — `branding/xarwin-logo.jpeg` (original artwork), `xarwin-logo-transparent.png`
+  (transparent background) and `xarwin-logo-icon.png` (1024×1024 icon).
+- **Own package** — `nix/pkgs/apps/xarwin-branding.nix`: wallpapers in
+  `/usr/share/xarwin/wallpapers`, logo in `/usr/share/xarwin/logo.png`, `/etc/xarwin-release`
+  and `/usr/bin/xarwin-about` (prints Xarwin version, XNU kernel, desktop and current picture).
+- **Own image flavour** — `nix/image-contents.nix` defines `image-xarwin`, the Argon Wayland
+  image with Xarwin branding and `xarwin-wayland.img` as its file name.
 
-```
-nix build .#image-minimal
+See [XARWIN.md](XARWIN.md) for the full change list.
+
+## Building Xarwin
+
+Xarwin uses the same Nix flake as PureDarwin. You need a **Linux host with Nix and flakes
+enabled** (a full image build needs 60 GB or more of disk):
+
+```sh
+git clone --recurse-submodules https://github.com/XarwinSystem/Xarwin.git
+cd Xarwin
+nix build .#image-xarwin
 nix run .#vm
 ```
 
-The build uses PureDarwin's own open source SDK, so no Apple SDK is needed. Built images and release files are also on the binary cache at https://hydra.lab004.dev.
+PureDarwin's binary cache is public and can be enabled to avoid rebuilding the base system:
 
-macOS hosts build components, including the kernel and libSystem, but not images, kernel collections or the QEMU runners. Finishing that path is on the roadmap. Building the tree by invoking `cmake` directly is not supported.
+```ini
+# /etc/nix/nix.conf
+experimental-features = nix-command flakes
+extra-substituters = https://hydra.lab004.dev
+extra-trusted-public-keys = hydra.lab004.dev-1:gPXVaEarmWgIFDuqmpf+9gXetBCC9jxzkZg+CZ8cC+M=
+```
 
-See [Getting Started](https://www.puredarwin.org/handbook/getting-started.html) for the full version.
+The result is `result/xarwin-wayland.img`: a fully installed disk image, not an installer.
+Write it to a USB stick or boot it in QEMU (UEFI x86_64, 4 GB RAM, AHCI disk, `-vga std`).
+The first boot asks to set the password of the `user` account; the desktop logs in as that user.
 
-## Contributing
+To build only a part:
 
-Development happens on `main`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and `CODING_STYLE.md` for how code should look.
+```sh
+nix build .#pd.x86_64.xarwin-branding   # the branding package
+nix build .#pd.x86_64.dock              # the Dock with the Xarwin default picture
+nix build .#pd.x86_64.loginwindow       # login window with the Xarwin fallback
+```
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `branding/` | Xarwin logo, wallpapers and previews |
+| `XARWIN.md` | What Xarwin changes compared to PureDarwin |
+| `nix/version.nix` | Versions and Xarwin product identity (`productName`, `productRelease`, `productCopyright`) |
+| `nix/pkgs/apps/xarwin-branding.nix` | The `xarwin-branding` package |
+| `nix/image-contents.nix` | Image flavours, including `image-xarwin` |
+| `src/Userspace/Dock/`, `src/Userspace/loginwindow/` | Default desktop picture and colour |
+| `PUREDARWIN-README.md` | Original upstream README, kept for reference |
+
+Everything else in the tree (`kernel`, `src/`, `nix/`, `tools/`, `linux/`, …) comes from
+PureDarwin 2026.12.1.
+
+## Credits and licence
+
+Xarwin stands on the work of [PureDarwin](https://github.com/PureDarwin/PureDarwin) and everything
+PureDarwin builds on: Apple's open-source Darwin releases, Cocotron, ravynOS, Darling, Wayland,
+wlroots, Mesa, FreeBSD, Haiku and many others. See `NOTICE`, `AUTHORS`, `PUREDARWIN-README.md`
+and PureDarwin's handbook credits page.
+
+Xarwin's own additions are licensed under **MPL-2.0 OR BSD-2-Clause** unless stated otherwise.
+Darwin is licensed under the APSL. "Apple", "Mac", "macOS" are trademarks of Apple Inc.
