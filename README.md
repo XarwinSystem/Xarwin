@@ -1,3 +1,8 @@
+> **Xarwin** — this repository is a fork of PureDarwin 2026.12.1 for the **Xarwin** operating system
+> (Darwin/XNU kernel + Argon Wayland desktop, own branding, package and `image-xarwin` flavour).
+> See [XARWIN.md](XARWIN.md) for what Xarwin changes. PureDarwin is by the PureDarwin/PD-Devs
+> community; Xarwin is independent and not affiliated with Apple Inc.
+
 # PureDarwin   [![PureDarwin Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/9kz8XXRRcT?style=flat)](https://discord.gg/9kz8XXRRcT)
 
 ![logo-sm](https://github.com/user-attachments/assets/ea4bd560-3738-4486-80ab-2f313e4a33a1)
